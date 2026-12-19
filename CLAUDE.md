@@ -24,7 +24,7 @@ Chrome extension (Manifest V3) — fills HubSpot test email recipient fields wit
 
 ## Commands
 
-- **Install:** `npm install --legacy-peer-deps` (required — jest-chrome@0.8.0 has a peer conflict with jest@29)
+- **Install:** `npm install --legacy-peer-deps` (required — jest-chrome@0.8.0 declares a peer dependency on jest ^26 || ^27, but the project uses jest@30). Requires Node 20 or ≥ 22 (see `engines` in `package.json`)
 - **Test:** `npm test`
 - **Build:** None for local dev — load unpacked from repo root in `chrome://extensions`
 - **Package:** `npm run package` — zips the runtime footprint (`manifest.json`, `src/`, `icons/`, `_locales/`) into `dist/*.zip` for Chrome Web Store submission; see the `publish-chrome-extension` skill for the full release checklist
