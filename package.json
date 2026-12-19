@@ -2,6 +2,9 @@
   "name": "hs-test-email-recipients",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "^20 || >=22"
+  },
   "scripts": {
     "test": "node --experimental-vm-modules node_modules/.bin/jest",
     "icons": "node scripts/generate-icons.js",
