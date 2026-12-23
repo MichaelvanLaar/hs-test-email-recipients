@@ -12,7 +12,9 @@ A Chrome extension that fills HubSpot’s test-email recipient field with pre-de
 
 ## Installation
 
-The extension is not published to the Chrome Web Store. Load it unpacked:
+Install the extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/khbaancbialhnfoklffpaikfeckceplb).
+
+To run it from source instead, load it unpacked:
 
 1. Clone or download this repository.
 2. Open `chrome://extensions` in Chrome.
