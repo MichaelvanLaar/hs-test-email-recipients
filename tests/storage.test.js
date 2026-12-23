@@ -62,3 +62,36 @@ test("deleteSet removes the matching set and leaves others", async () => {
 
   expect(saved).toEqual([b]);
 });
+
+test("overlapping updates to different sets are both kept", async () => {
+  let stored = [
+    { id: "aaa", name: "A", emails: [] },
+    { id: "bbb", name: "B", emails: [] },
+  ];
+  chrome.storage.local.get.mockImplementation((_k, cb) =>
+    setTimeout(() => cb({ sets: stored }), 0),
+  );
+  chrome.storage.local.set.mockImplementation((obj, cb) =>
+    setTimeout(() => {
+      stored = obj.sets;
+      cb();
+    }, 0),
+  );
+
+  await Promise.all([
+    updateSet("aaa", { emails: ["a@x.com"] }),
+    updateSet("bbb", { emails: ["b@x.com"] }),
+  ]);
+
+  expect(stored.map((s) => s.emails)).toEqual([["a@x.com"], ["b@x.com"]]);
+});
+
+test("a failed write does not block later writes", async () => {
+  chrome.storage.local.set.mockImplementationOnce(() => {
+    throw new Error("storage unavailable");
+  });
+
+  await expect(createSet("A")).rejects.toThrow("storage unavailable");
+
+  expect((await createSet("B")).name).toBe("B");
+});
